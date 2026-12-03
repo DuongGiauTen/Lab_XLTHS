@@ -1,0 +1,14 @@
+exec(get_absolute_file_path("problem44.sci") + "common.sci", -1);
+x=[3,2,1,0,1,2]; N=length(x); k=0:N-1;
+ck=fft(x,-1)/N;
+p=phase_valid(ck);
+f=new_figure();
+subplot(3,1,1);
+n=-6:11; xn=x(pmodulo(n,N)+1);
+stem_plot(n,xn,"Bai 4.4: tin hieu tuan hoan N=6","n","x(n)");
+subplot(3,1,2); stem_plot(k,abs(ck),"Pho bien do DTFS","k","|c_k|");
+subplot(3,1,3); stem_plot(k,p,"Pho pha (bo qua he so bang 0)","k","Pha (rad)");
+save_figure(f,"p44");
+assert_near(ck,[3/2,2/3,0,1/6,0,2/3],2d-12,"Problem 4.4: coefficients");
+assert_near(sum(x.^2)/N,sum(abs(ck).^2),2d-12,"Problem 4.4: Parseval");
+csvWrite([k',real(ck'),imag(ck')],fullfile(OUTDIR,"p44_coefficients.csv"));

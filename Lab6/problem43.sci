@@ -1,0 +1,10 @@
+exec(get_absolute_file_path("problem43.sci") + "common.sci", -1);
+tau=1; Tp=3; F=linspace(-5,5,2401);
+Xa=tau*sinc_norm(F*tau).^2;
+spectrum(F,Xa,"p43a","Bai 4.3(a): xung tam giac, tau=1","F (Hz)");
+k=-12:12;
+ck=tau/Tp*sinc_norm(k*tau/Tp).^2;
+f=new_figure();
+stem_plot(k/Tp,ck,"Bai 4.3(b): he so Fourier, T_p=3", "k/T_p (Hz)", "c_k");
+save_figure(f,"p43b");
+assert_near(ck,tau*sinc_norm((k/Tp)*tau).^2/Tp,1d-14,"Problem 4.3: spectrum sampling");

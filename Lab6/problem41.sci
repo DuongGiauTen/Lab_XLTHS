@@ -1,0 +1,13 @@
+exec(get_absolute_file_path("problem41.sci") + "common.sci", -1);
+A=1; tau=1; k=-6:6;
+ck = -2*A ./ (%pi*(4*k.^2-1));
+t = linspace(-2*tau,2*tau,1601);
+f = new_figure();
+subplot(2,1,1); plot(t,A*abs(sin(%pi*t/tau)),"b-","thickness",2);
+label_axes("Bai 4.1: sinusoid chinh luu toan ky", "t (s)", "x_a(t)");
+subplot(2,1,2); stem_plot(k/tau,abs(ck).^2,"Trong so cac vach pho cong suat", "F (Hz)", "|c_k|^2");
+save_figure(f,"p41");
+kk=-10000:10000;
+P=sum(abs(-2*A ./ (%pi*(4*kk.^2-1))).^2);
+assert_near(P,A^2/2,1d-12,"Problem 4.1: Parseval series");
+csvWrite([k',ck',abs(ck').^2],fullfile(OUTDIR,"p41_coefficients.csv"));

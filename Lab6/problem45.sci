@@ -1,0 +1,12 @@
+exec(get_absolute_file_path("problem45.sci") + "common.sci", -1);
+N=8; n=0:N-1;
+x=2+2*cos(%pi*n/4)+cos(%pi*n/2)+0.5*cos(3*%pi*n/4);
+ck=fft(x,-1)/N;
+kc=-3:4; cc=ck(pmodulo(kc,N)+1);
+f=new_figure();
+stem_plot(kc*%pi/4,abs(cc).^2,"Bai 4.5: trong so vach pho cong suat", "omega (rad/mau)", "|c_k|^2");
+save_figure(f,"p45");
+assert_near(ck,[2,1,0.5,0.25,0,0.25,0.5,1],2d-12,"Problem 4.5: coefficients");
+assert_near(sum(x.^2)/N,53/8,2d-12,"Problem 4.5: power in time");
+assert_near(sum(abs(ck).^2),53/8,2d-12,"Problem 4.5: power in frequency");
+csvWrite([n',x',real(ck'),abs(ck').^2],fullfile(OUTDIR,"p45_data.csv"));
